@@ -70,4 +70,27 @@ export const getVoiceMessages = async () => {
   }
 };
 
+// 发送远程控制指令
+export const sendRemoteCommand = async (deviceId, action) => {
+  try {
+    const response = await api.post('/album/remote/control', {
+      deviceId,
+      action,
+    });
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || '发送指令失败');
+  }
+};
+
+// 获取设备状态
+export const getDeviceStatus = async (deviceId) => {
+  try {
+    const response = await api.get(`/album/remote/status/${deviceId}`);
+    return response.data.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || '获取状态失败');
+  }
+};
+
 export default api;

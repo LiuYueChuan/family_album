@@ -7,6 +7,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import HomeScreen from './screens/HomeScreen';
 import UploadScreen from './screens/UploadScreen';
 import GalleryScreen from './screens/GalleryScreen';
+import RemoteControlScreen from './screens/RemoteControlScreen';
 
 const Stack = createStackNavigator();
 
@@ -37,6 +38,11 @@ export default function App() {
             name="Gallery" 
             component={GalleryScreen} 
             options={{ title: '照片库' }}
+          />
+          <Stack.Screen 
+            name="RemoteControl" 
+            component={RemoteControlScreen} 
+            options={{ title: '远程协助' }}
           />
         </Stack.Navigator>
       </NavigationContainer>

@@ -32,6 +32,15 @@ export default function HomeScreen({ navigation }) {
           <Text style={styles.buttonText}>查看照片</Text>
           <Text style={styles.buttonSubtext}>浏览已上传的照片</Text>
         </TouchableOpacity>
+
+        <TouchableOpacity 
+          style={[styles.button, styles.remoteButton]}
+          onPress={() => navigation.navigate('RemoteControl')}
+        >
+          <Icon name="remote" size={40} color="#fff" />
+          <Text style={styles.buttonText}>远程协助</Text>
+          <Text style={styles.buttonSubtext}>帮助老人操作电视</Text>
+        </TouchableOpacity>
       </View>
 
       <View style={styles.footer}>
@@ -87,6 +96,9 @@ const styles = StyleSheet.create({
   },
   galleryButton: {
     backgroundColor: '#4ECDC4',
+  },
+  remoteButton: {
+    backgroundColor: '#9B59B6',
   },
   buttonText: {
     color: '#fff',
